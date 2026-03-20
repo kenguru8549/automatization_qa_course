@@ -1,10 +1,15 @@
+import sys
+import os
+sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), '..')))
+
+
 from pages.interactions_page import SortablePage, SelectablePage, ResizablePage, DraggablePage
-
-
+import allure
+@allure.suite("Interactions")
 class TestInteractions:
-
+    @allure.feature("Sortable page")
     class TestSortablePage:
-
+        @allure.title("Check sortable")
         def test_sortable(self, driver):
             sortable_page = SortablePage(driver, 'https://demoqa.com/sortable')
             sortable_page.open()
